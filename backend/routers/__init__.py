@@ -6,6 +6,7 @@ from .guide import router as guide_router
 from .suggestion import router as suggestion_router
 from .memory import router as memory_router
 from .journal import router as journal_router
+from .voice import router as voice_router
 
 __all__ = [
     "health_router",
@@ -15,4 +16,5 @@ __all__ = [
     "suggestion_router",
     "memory_router",
     "journal_router",
+    "voice_router",
 ]
