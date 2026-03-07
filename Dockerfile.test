@@ -1,0 +1,23 @@
+FROM modelscope-registry.cn-beijing.cr.aliyuncs.com/modelscope-repo/python:3.10
+
+WORKDIR /app
+
+# 测试：先看看构建上下文里有什么
+RUN echo "=== Build context test ===" && \
+    ls -la / || true && \
+    echo "=== Current directory ===" && \
+    pwd
+
+# 尝试复制文件
+COPY . /app/
+
+# 列出所有文件
+RUN echo "=== All files in /app ===" && \
+    find /app -type f -name "*.py" | head -20 && \
+    echo "=== Directory structure ===" && \
+    ls -la /app/ && \
+    echo "=== backend directory ===" && \
+    ls -la /app/backend/ 2>/dev/null || echo "backend not found"
+
+CMD ["python", "-c", "import os; print('Files:', os.listdir('/app'))"]
+
